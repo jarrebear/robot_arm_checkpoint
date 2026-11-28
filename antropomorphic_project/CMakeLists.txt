@@ -15,5 +15,6 @@ catkin_install_python(
     scripts/rviz_marker.py
     scripts/generate_matrixes.py
 	scripts/fk_antropomorphic_arm.py
+	scripts/ik_antropomorphic_arm.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
