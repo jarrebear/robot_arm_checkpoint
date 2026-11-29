@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import math
 
-def inverse_kinematics(x, y, z, r2, r3):
+def inverse_kinematics(x, y, z, r2, r3, print_cmd=False):
 
     solutions = []
 
@@ -28,25 +28,27 @@ def inverse_kinematics(x, y, z, r2, r3):
 
     S3_magnitude = math.sqrt(1 - C3**2)
 
-    print(f"\nPee_x = {x}")
-    print(f"Pee_y = {y}")
-    print(f"Pee_z = {z}")
+    if (print_cmd):
+        print(f"\nPee_x = {x}")
+        print(f"Pee_y = {y}")
+        print(f"Pee_z = {z}")
 
-    print(f"\nr2 = {r2}")
-    print(f"r3 = {r3}")
+        print(f"\nr2 = {r2}")
+        print(f"r3 = {r3}")
 
     # Generate four configurations
     for rho_sign in [1, -1]:
 
         for S3_sign in [1, -1]:
 
-            print("\n" + "=" * 50)
+            if (print_cmd):
+                print("\n" + "=" * 50)
 
-            theta2_config = "plus" if rho_sign == 1 else "minus"
-            theta3_config = "plus" if S3_sign == 1 else "minus"
+                theta2_config = "plus" if rho_sign == 1 else "minus"
+                theta3_config = "plus" if S3_sign == 1 else "minus"
 
-            print(f"Input Data = theta_2_config CONFIG = {theta2_config}")
-            print(f"Input Data = theta_3_config CONFIG = {theta3_config}")
+                print(f"Input Data = theta_2_config CONFIG = {theta2_config}")
+                print(f"Input Data = theta_3_config CONFIG = {theta3_config}")
 
 
 
@@ -58,10 +60,11 @@ def inverse_kinematics(x, y, z, r2, r3):
 
             theta3 = math.atan2(S3, C3)
 
-            print(
-                f"\ntheta_3 solution possible "
-                f"C3={C3}, S3={S3}"
-            )
+            if (print_cmd):
+                print(
+                    f"\ntheta_3 solution possible "
+                    f"C3={C3}, S3={S3}"
+                )
 
             # Calculate theta2
             C2 = (
@@ -74,10 +77,11 @@ def inverse_kinematics(x, y, z, r2, r3):
 
             theta2 = math.atan2(S2, C2)
 
-            print(
-                f"\ntheta_2 solution possible "
-                f"C2={C2}, S2={S2}"
-            )
+            if (print_cmd):
+                print(
+                    f"\ntheta_2 solution possible "
+                    f"C2={C2}, S2={S2}"
+                )
 
             # Calculate theta1
             C1 = rho_sign * x / rho
@@ -85,10 +89,11 @@ def inverse_kinematics(x, y, z, r2, r3):
 
             theta1 = math.atan2(S1, C1)
 
-            print(
-                f"\ntheta_1 solution possible "
-                f"C1={C1}, S1={S1}"
-            )
+            if (print_cmd):
+                print(
+                    f"\ntheta_1 solution possible "
+                    f"C1={C1}, S1={S1}"
+                )
 
             # Check joint 2 limits
             theta2_possible = (
@@ -101,7 +106,7 @@ def inverse_kinematics(x, y, z, r2, r3):
             )
 
             # Print joint limit violations
-            if not theta2_possible:
+            if not theta2_possible and print_cmd:
 
                 print(
                     f"\ntheta_2 NOT POSSIBLE, "
@@ -110,7 +115,7 @@ def inverse_kinematics(x, y, z, r2, r3):
                     f"MAX={theta2_max}"
                 )
 
-            if not theta3_possible:
+            if not theta3_possible and print_cmd:
 
                 print(
                     f"\n>theta_3 NOT POSSIBLE, "
@@ -123,15 +128,15 @@ def inverse_kinematics(x, y, z, r2, r3):
             possible_solution = (
                 theta2_possible and theta3_possible
             )
+            if (print_cmd):
+                print(
+                    f"\nAngles thetas solved ="
+                    f"[{theta1}, {theta2}, {theta3}]"
+                )
 
-            print(
-                f"\nAngles thetas solved ="
-                f"[{theta1}, {theta2}, {theta3}]"
-            )
-
-            print(
-                f"\npossible_solution = {possible_solution}"
-            )
+                print(
+                    f"\npossible_solution = {possible_solution}"
+                )
 
             # Save solution
             solutions.append({
@@ -152,5 +157,6 @@ if __name__ == "__main__":
         y=0.6,
         z=0.7,
         r2=1.0,
-        r3=1.0
+        r3=1.0,
+        print_cmd=True
     )
